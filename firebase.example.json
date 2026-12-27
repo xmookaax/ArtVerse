@@ -1,0 +1,8 @@
+{
+  "PROJECT_ID": "your-project-id",
+  "APP_ID": "app-id-for-this-platform",
+  "API_KEY": "public-firebase-client-api-key",
+  "SENDER_ID": "project-number",
+  "AUTH_DOMAIN": "your-project-id.firebaseapp.com",
+  "WEB_CLIENT_ID": "your-web-oauth-client-id.apps.googleusercontent.com"
+}
