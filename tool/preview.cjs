@@ -14,5 +14,6 @@ http.createServer((req,res)=>{
   res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');
   res.setHeader('Cache-Control','no-store');
   fs.createReadStream(file).on('error',()=>res.destroy()).pipe(res);
-}).listen(48231,'127.0.0.1',()=>console.log('ArtVerse http://127.0.0.1:48231'));
+}).listen(48232,'127.0.0.1',()=>console.log('ArtVerse http://127.0.0.1:48232'));
+
 

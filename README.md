@@ -20,6 +20,8 @@ flutter pub get
 flutter run -d chrome
 ```
 
+On the configured Windows workspace, run `./tool/artverse.ps1 preview` to restart the existing web build at [localhost](http://localhost:48232). Use `./tool/artverse.ps1 web` or `./tool/artverse.ps1 apk` to rebuild with the matching local Firebase client configuration.
+
 Choose **Explore as guest** for local collections without Firebase. Guest data stays on that installation or browser origin. Leaving guest mode keeps it available for the next guest session on the same device. Guest data does not migrate to a signed-in account. Online browsing uses the museum's free API without a key.
 
 ## Screens
@@ -49,7 +51,7 @@ node tool/preview.cjs
 flutter build apk --release --dart-define-from-file=android.local.json
 ```
 
-Open [localhost](http://localhost:48231) after starting the preview server. Run the APK command in a separate terminal. The output is `build/app/outputs/flutter-apk/app-release.apk`. For release signing the local build reads `android/key.properties` with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. The store path is relative to `android/`. Keep the keystore and password file private and backed up. Without this file, Gradle uses a debug certificate for local testing.
+Open [localhost](http://localhost:48232) after starting the preview server. Run the APK command in a separate terminal. The output is `build/app/outputs/flutter-apk/app-release.apk`. For release signing the local build reads `android/key.properties` with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. The store path is relative to `android/`. Keep the keystore and password file private and backed up. Without this file, Gradle uses a debug certificate for local testing.
 
 ## Data and verification
 
@@ -64,4 +66,3 @@ flutter test --dart-define=CAPTURE=true
 ```
 
 The widget test follows the guest journey with bundled artwork and mock local storage. Captures use a 390 × 844 logical canvas at 2× resolution. The short silent video sequences those captures. Rebuild it in PowerShell using `./tool/demo.ps1` with FFmpeg on PATH. Firebase sign-in and live catalog behavior require separate online checks.
-

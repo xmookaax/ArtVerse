@@ -86,6 +86,14 @@ void main() {
       await text('Search');
       await shot('07-search');
       await text('Wheat Field with Cypresses');
+      // Asset decoding uses the real event loop, outside the widget test clock.
+      await t.runAsync(
+        () => precacheImage(
+          const AssetImage('assets/436535.jpg'),
+          t.element(find.byType(Details)),
+        ),
+      );
+      await t.pump();
       await shot('08-details');
       await tap(find.byTooltip('Zoom'));
       await t.pumpAndSettle();
